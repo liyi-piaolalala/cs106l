@@ -1,5 +1,6 @@
 {
   "C_Cpp.clang_format_fallbackStyle": "{ PointerAlignment: Left, ColumnLimit: 100 }",
+  "C_Cpp.default.cppStandard": "c++23",
   "files.associations": {
     "__bit_reference": "cpp",
     "__hash_table": "cpp",
@@ -57,5 +58,12 @@
     "variant": "cpp",
     "vector": "cpp",
     "algorithm": "cpp"
-  }
+  },
+  "python-envs.pythonProjects": [
+    {
+      "path": ".",
+      "envManager": "ms-python.python:system",
+      "packageManager": "ms-python.python:pip"
+    }
+  ]
 }

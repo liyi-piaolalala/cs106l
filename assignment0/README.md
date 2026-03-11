@@ -261,7 +261,7 @@ which will actually run the `main` function in `main.cpp`. This will execute you
 > On Windows, you may need to compile your code using
 >
 > ```sh
-> g++ -static-libstdc++ -std=c++20 main.cpp -o main
+> g++ -static-libstdc++ -std=c++23 main.cpp -o main
 > ```
 >
 > in order to see output. Also, the output executable may be called `main.exe`, in which case you'll run your code with:

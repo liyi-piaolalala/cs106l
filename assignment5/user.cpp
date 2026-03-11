@@ -63,3 +63,54 @@ void User::set_friend(size_t index, const std::string& name)
  * STUDENT TODO:
  * The definitions for your custom operators and special member functions will go here!
  */
+std:: ostream& operator<<(std::ostream& out,const User& user){
+  out<<"User(name="<<user._name<<", friends=[";
+  for (size_t i=0;i<user._size;++i){
+    out<<user._friends[i];
+    if(i<user._size-1){
+      out<<", ";
+    }
+  }
+  out<<"])";
+  return out;
+}
+
+User::~User(){
+  delete[] _friends;
+}
+
+User::User(const User& user)
+  :_capacity{user._capacity},
+   _name{user._name},
+   _size{user._size},
+   _friends{new std::string[user._capacity]}
+{
+  for (size_t i = 0; i < _size; ++i) {
+      _friends[i] = user._friends[i];
+    }
+}
+
+User& User::operator=(const User& user){
+  if(this == &user){
+    return *this;
+  }
+  delete[] _friends;
+  _capacity=user._capacity;
+  _name=user._name;
+  _size=user._size;
+  _friends = new std::string[user._capacity];
+  for (size_t i = 0; i < _size; ++i) {
+      _friends[i] = user._friends[i];
+  }
+  return *this;
+}
+
+User& User::operator+=(User& rhs){
+  add_friend(rhs.get_name());
+  rhs.add_friend(_name);
+  return *this;
+}
+
+bool User::operator<(const User& rhs) const{
+  return _name<rhs.get_name();
+}

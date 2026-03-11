@@ -30,7 +30,7 @@ To download the starter code for this assignment, please see the instructions fo
 To run your code, first you'll need to compile it. Open up a terminal (if you are using VSCode, hit <kbd>Ctrl+\`</kbd> or go to **Terminal > New Terminal** at the top). Then make sure that you are in the `assignment3/` directory and run:
 
 ```sh
-g++ -std=c++20 main.cpp class.cpp -o main
+g++ -std=c++23 main.cpp class.cpp -o main
 ```
 
 Assuming that your code compiles without any compiler errors, you can now do:
@@ -50,7 +50,7 @@ As you are following the instructions below, we recommend intermittently compili
 > On Windows, you may need to compile your code using
 >
 > ```sh
-> g++ -static-libstdc++ -std=c++20 main.cpp class.cpp -o main
+> g++ -static-libstdc++ -std=c++23 main.cpp class.cpp -o main
 > ```
 >
 > in order to see output. Also, the output executable may be called `main.exe`, in which case you'll run your code with:
@@ -88,7 +88,7 @@ Note that this is the bare minimum to get credit for the assignment. Please feel
 > command will be:
 >
 > ```sh
-> g++ -std=c++20 main.cpp -o main
+> g++ -std=c++23 main.cpp -o main
 > ```
 > 
 > Remember to also swap the includes so that the `.h` file includes the `.cpp`

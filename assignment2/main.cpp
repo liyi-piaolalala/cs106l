@@ -14,7 +14,7 @@
 #include <string>
 #include <unordered_set>
 
-std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
+std::string kYourName = "Piao Halala"; // Don't forget to change this!
 
 /**
  * Takes in a file name and returns a set containing all of the applicant names as a set.
@@ -29,6 +29,16 @@ std::string kYourName = "STUDENT TODO"; // Don't forget to change this!
  */
 std::set<std::string> get_applicants(std::string filename) {
   // STUDENT TODO: Implement this function.
+  std::ifstream ifs(filename);
+  std::set<std::string> result;
+  if(ifs.is_open()){
+    std::string tmp;
+    while(getline(ifs,tmp,'\n')){
+      result.insert(tmp);
+    }
+  }
+  ifs.close();
+  return result;
 }
 
 /**
@@ -41,6 +51,13 @@ std::set<std::string> get_applicants(std::string filename) {
  */
 std::queue<const std::string*> find_matches(std::string name, std::set<std::string>& students) {
   // STUDENT TODO: Implement this function.
+  std::queue<const std::string*> result;
+  for(const auto& tmp:students ){
+    if(name[0]==tmp[0]){
+      result.push(&tmp);
+    }
+  }
+  return result;
 }
 
 /**
@@ -55,6 +72,14 @@ std::queue<const std::string*> find_matches(std::string name, std::set<std::stri
  */
 std::string get_match(std::queue<const std::string*>& matches) {
   // STUDENT TODO: Implement this function.
+  std::string result;
+  if(matches.empty()){
+    result="NO MATCHES FOUND.";
+  }
+  else{
+    result=*matches.front();
+  }
+  return result;
 }
 
 /* #### Please don't remove this line! #### */
